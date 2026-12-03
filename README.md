@@ -1,46 +1,27 @@
-# 🚗 NYV SOLUTIONS – Corporate Car Rental Platform
+# NYV SOLUTIONS
 
-NYV SOLUTIONS is a modern and responsive corporate car rental website designed to provide reliable, comfortable, and professional transportation solutions for businesses and corporate clients.
+Corporate ride booking site with server-calculated route estimates and Razorpay checkout.
 
-The platform allows users to explore available vehicles, compare different car categories, calculate estimated trip costs based on distance, and submit ride/booking requests through an easy-to-use interface.
+## Features
 
-## 🌐 Live Website
+- Location suggestions, date/time selection, and vehicle-specific fare estimates.
+- Confirmation slip with ride and payment preference details.
+- Razorpay order creation and signature/payment verification on the server.
+- Booking email sent after a payment is verified and captured.
+- Responsive static frontend served by the Node application.
 
-[(https://proud-art-bc82.deepaksinghpachokra150.workers.dev/)](https://proud-art-bc82.deepaksinghpachokra150.workers.dev/)
+## Local setup
 
-## ✨ Features
+1. Install Node.js 20 or newer.
+2. Run `npm install`.
+3. Copy `.env.example` to `.env` and set Razorpay Test Mode keys.
+4. Configure SMTP credentials in `.env` for booking notifications.
+5. Run `npm run dev` and open `http://localhost:3000`.
 
-- 🚘 Browse available corporate rental cars
-- 🏢 Designed specifically for corporate transportation
-- 🚗 Multiple vehicle categories
-- 💰 Distance-based fare calculation
-- 📍 Pickup and drop-off location selection
-- 📅 Ride/booking request functionality
-- 📱 Fully responsive design for desktop, tablet, and mobile
-- 🎨 Modern and professional UI
-- ⚡ Fast and lightweight frontend
-- 🔒 User-friendly booking experience
-- 📞 Contact and business inquiry section
+Do not open `index.html` directly from disk when testing checkout. The payment flow requires the local server.
 
-## 🛠️ Technologies Used
+## Configuration and deployment
 
-- HTML5
-- CSS3
-- JavaScript
-- Responsive Web Design
-- Modern UI/UX principles
+See [PAYMENTS_SETUP.md](PAYMENTS_SETUP.md) for credential setup and testing. Keep `.env` private and never commit API secrets. Use Razorpay test credentials until checkout and email delivery are verified. Deploy the site and server over HTTPS before using live credentials.
 
-## 📂 Project Structure
-
-```text
-NYV-SOLUTIONS/
-│
-├── index.html
-│
-├── images/
-│   ├── logo.png
-│   ├── maruti-suzuki.png
-│   ├── honda-city.png
-│   └── toyota-fortuner.png
-│
-└── README.md
+Fare rates are currently estimates and are configured in `server.js`. Confirm business rates before accepting live payments.

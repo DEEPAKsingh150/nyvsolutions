@@ -116,6 +116,30 @@ body{
     white-space:nowrap
 }
 
+.header-phone{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:2px;
+    color:var(--gold);
+    text-decoration:none;
+    white-space:nowrap
+}
+
+.header-phone span{
+    color:#aab1b7;
+    font-size:8px;
+    letter-spacing:1.2px
+}
+
+.header-phone strong{
+    font-size:13px
+}
+
+.header-phone:hover strong{
+    text-decoration:underline
+}
+
 .menu{
     display:none;
     background:none;
@@ -250,7 +274,7 @@ body{
 .form{
     display:grid;
     grid-template-columns:
-    1.25fr 1.1fr .7fr .7fr .9fr 145px;
+    1.25fr 1.1fr .7fr .7fr .9fr .9fr 145px;
     gap:11px
 }
 
@@ -291,6 +315,16 @@ body{
     color:#9fd06c;
     font-size:11px;
     text-align:center
+}
+
+.booking-confirm-row{
+    display:flex;
+    justify-content:flex-end;
+    margin-top:12px
+}
+
+.booking-confirm-row .btn{
+    min-height:42px
 }
 
 /* ================= SUMMARY ================= */
@@ -336,6 +370,245 @@ body{
 .summary .fare strong{
     font-size:21px;
     color:var(--gold)
+}
+
+#policy-modal{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    display:grid;
+    place-items:center;
+    padding:20px;
+    background:rgba(3,7,10,.82);
+    backdrop-filter:blur(6px)
+}
+
+#modal{
+    position:fixed;
+    inset:0;
+    z-index:110;
+    display:grid;
+    place-items:center;
+    padding:20px;
+    overflow-y:auto;
+    background:rgba(3,7,10,.84);
+    backdrop-filter:blur(7px)
+}
+
+body.booking-open{
+    overflow:hidden
+}
+
+.modal-box{
+    position:relative;
+    width:min(560px,100%);
+    max-height:calc(100vh - 40px);
+    overflow-y:auto;
+    padding:34px;
+    border:1px solid #48515a;
+    border-top:3px solid var(--gold);
+    border-radius:10px;
+    background:linear-gradient(145deg,#141c22,#090e13);
+    box-shadow:0 24px 80px rgba(0,0,0,.62);
+    animation:booking-popup-in .2s ease-out
+}
+
+@keyframes booking-popup-in{
+    from{opacity:0;transform:translateY(10px) scale(.985)}
+    to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.modal-box .close{
+    position:absolute;
+    top:14px;
+    right:14px;
+    width:36px;
+    height:36px;
+    border:1px solid #39434b;
+    border-radius:50%;
+    background:#10171d;
+    color:#d5dadd;
+    font-size:22px;
+    line-height:1;
+    cursor:pointer
+}
+
+.modal-box .success{
+    width:44px;
+    height:44px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:var(--gold);
+    color:#090d11;
+    font-size:22px;
+    font-weight:800
+}
+
+.modal-box .eyebrow{
+    margin:18px 42px 8px 0;
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:1.4px
+}
+
+.modal-box h2{
+    margin:0 0 10px;
+    font-size:24px
+}
+
+.modal-box>p:not(.booking-status){
+    margin:0 0 18px;
+    color:#aab3ba;
+    font-size:13px;
+    line-height:1.6
+}
+
+.details{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0 18px;
+    margin:18px 0 22px;
+    padding:8px 16px;
+    border:1px solid #303b44;
+    border-radius:7px;
+    background:#0b1116
+}
+
+.booking-detail-row{
+    margin:0;
+    padding:11px 0;
+    border-bottom:1px solid #28323a;
+    color:#eef1f3;
+    font-size:12px;
+    line-height:1.5;
+    overflow-wrap:anywhere
+}
+
+.booking-detail-row:nth-last-child(-n+2){
+    border-bottom:0
+}
+
+.booking-detail-row strong{
+    color:#aab3ba;
+    font-size:10px;
+    font-weight:600
+}
+
+.booking-detail-row:last-child{
+    color:var(--gold);
+    font-size:15px;
+    font-weight:800
+}
+
+.modal-box #mail{
+    min-height:46px
+}
+
+.modal-box .booking-status{
+    margin-top:12px;
+    color:#9fd06c;
+    line-height:1.5
+}
+
+.modal-box .booking-status a{
+    color:var(--gold);
+    font-weight:700;
+    text-decoration:underline
+}
+
+body.policy-open{
+    overflow:hidden
+}
+
+.policy-modal-box{
+    position:relative;
+    width:min(620px,100%);
+    max-height:min(78vh,760px);
+    overflow-y:auto;
+    padding:36px;
+    border:1px solid #48515a;
+    border-top:3px solid var(--gold);
+    border-radius:10px;
+    background:linear-gradient(145deg,#121a20,#090e13);
+    box-shadow:0 24px 80px rgba(0,0,0,.58);
+    scrollbar-color:#58636b #10171d;
+    scrollbar-width:thin
+}
+
+.policy-modal-box::-webkit-scrollbar{
+    width:8px
+}
+
+.policy-modal-box::-webkit-scrollbar-track{
+    background:#10171d
+}
+
+.policy-modal-box::-webkit-scrollbar-thumb{
+    border-radius:8px;
+    background:#58636b
+}
+
+#policy-close{
+    position:sticky;
+    float:right;
+    top:0;
+    z-index:1;
+    width:34px;
+    height:34px;
+    margin:-20px -20px 0 12px;
+    border:1px solid #39434b;
+    border-radius:50%;
+    background:#10171d;
+    color:#d5dadd;
+    font-size:22px;
+    line-height:1;
+    cursor:pointer
+}
+
+#policy-content{
+    clear:both
+}
+
+#policy-content .eyebrow{
+    margin:4px 0 8px;
+    color:var(--gold)
+}
+
+#policy-content h2{
+    margin:0 0 22px;
+    font-size:26px
+}
+
+#policy-content h3{
+    margin:20px 0 7px;
+    color:#f0c85e;
+    font-size:13px
+}
+
+#policy-content p,
+#policy-content li{
+    color:#b5bdc3;
+    font-size:13px;
+    line-height:1.75
+}
+
+#policy-content p{
+    margin:0 0 12px
+}
+
+#policy-content ul{
+    margin:8px 0 16px;
+    padding-left:20px
+}
+
+#policy-content a{
+    color:var(--gold);
+    text-decoration:none
+}
+
+#policy-content a:hover{
+    text-decoration:underline
 }
 
 .hidden{
@@ -697,164 +970,71 @@ body{
     font-size:10px
 }
 
-/* ================= FOOTER ================= */
-
-footer{
-    padding:28px 5vw;
-    background:#05080b;
-    border-top:1px solid #172028;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    color:#707981;
-    font-size:10px
+.contact-heading-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
 }
 
-.footer-logo{
-    display:flex;
-    gap:9px;
-    align-items:center
+.contact-heading-line h2 {
+    font-size: 28px;
+    margin: 0;
 }
 
-.footer-logo-img{
-    width:42px;
-    height:42px;
-    object-fit:contain;
-    border-radius:5px;
-    background:#f5b91e
+.contact-heading-phone {
+    color: var(--gold);
+    font-size: 18px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
-.footer-logo b{
-    color:#fff
+.contact-heading-phone:hover {
+    text-decoration: underline;
 }
 
-.footer-logo small{
-    display:block;
-    color:var(--gold);
-    font-size:7px
+#contact .center{
+    max-width:1100px;
+    text-align:left
 }
 
-/* ================= MODAL ================= */
-
-.modal{
-    position:fixed;
-    inset:0;
-    background:#000b;
-    backdrop-filter:blur(5px);
-    z-index:100;
-    display:grid;
-    place-items:center;
-    padding:20px
-}
-
-.modal-box{
-    position:relative;
-    width:min(540px,100%);
-    background:#0d141a;
-    border:1px solid #48515a;
-    border-radius:12px;
-    padding:32px
-}
-
-.close{
-    position:absolute;
-    right:14px;
-    top:8px;
-    background:none;
-    border:0;
-    color:#aaa;
-    font-size:28px;
-    cursor:pointer
-}
-
-.success{
-    width:48px;
-    height:48px;
-    border-radius:50%;
-    background:var(--gold);
-    color:#080c10;
-    display:grid;
-    place-items:center;
-    font-size:24px;
-    font-weight:900
-}
-
-.modal h2{
-    font-size:25px
-}
-
-.modal p{
+.contact-heading-phone span{
     color:#929ba3;
-    font-size:12px
+    font-size:9px;
+    letter-spacing:1.5px
 }
 
-.details{
-    border:1px solid #29333b;
-    border-radius:7px;
-    padding:12px;
-    margin:18px 0
+.contact-heading-phone strong{
+    color:var(--gold)
 }
-
-.assigned-car{
-    display:flex;
-    align-items:center;
-    gap:14px;
-    margin:18px 0 4px;
-    padding:10px;
-    border:1px solid #3d484f;
-    border-radius:7px;
-    background:#e4e8eb;
-    color:#10171d
-}
-
-.assigned-car img{
-    width:110px;
-    height:64px;
-    object-fit:contain;
-    flex:none
-}
-
-.assigned-car strong,
-.assigned-car small{
-    display:block
-}
-
-.assigned-car small{
-    margin-top:4px;
-    color:#53616a;
-    font-size:10px
-}
-
-.row{
-    display:flex;
-    justify-content:space-between;
-    padding:7px 0;
-    border-bottom:1px solid #202a31;
-    font-size:11px;
-    gap:20px
-}
-
-.row:last-child{
-    border:0
-}
-
-.row span{
-    color:#7d878f
-}
-
-.row b{
-    text-align:right
-}
-
-/* ================= RESPONSIVE ================= */
 
 @media(max-width:1150px){
 
+    .header{
+        gap:12px;
+        padding:0 20px
+    }
+
+    .logo{
+        min-width:250px
+    }
+
     .nav{
-        gap:13px
+        gap:10px
     }
 
     .nav a{
+        font-size:10px
+    }
+
+    .header-phone strong{
+        font-size:12px
+    }
+
+    .header-btn{
+        padding:10px 12px;
         font-size:11px
     }
 
@@ -873,8 +1053,11 @@ footer{
 @media(max-width:800px){
 
     .header{
-        height:68px;
-        padding:0 16px
+        height:auto;
+        min-height:68px;
+        flex-wrap:wrap;
+        gap:8px;
+        padding:8px 16px
     }
 
     .logo{
@@ -900,12 +1083,25 @@ footer{
     }
 
     .menu{
+        order:3;
         display:block
     }
 
     .header-btn{
+        order:2;
         padding:10px 12px;
         font-size:11px
+    }
+
+    .header-phone{
+        order:4;
+        width:100%;
+        align-items:center;
+        padding:4px 0 2px
+    }
+
+    .header-phone strong{
+        font-size:13px
     }
 
     .hero{
@@ -975,6 +1171,25 @@ footer{
     }
 }
 
+@media(max-width:520px){
+    .modal-box{
+        padding:28px 20px 22px
+    }
+
+    .details{
+        grid-template-columns:1fr;
+        padding:6px 12px
+    }
+
+    .booking-detail-row:nth-last-child(-n+2){
+        border-bottom:1px solid #28323a
+    }
+
+    .booking-detail-row:last-child{
+        border-bottom:0
+    }
+}
+
 @media(max-width:480px){
 
     .booking-contact{
@@ -1009,6 +1224,80 @@ footer{
     .booking h2{
         font-size:16px
     }
+}
+
+footer{
+    padding:28px 5vw;
+    background:#0b1116;
+    border-top:1px solid #28323a;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:center;
+    gap:18px 24px;
+    color:#b7c0c7;
+    font-size:12px
+}
+
+footer>span{
+    color:#b7c0c7;
+    font-size:12px;
+    line-height:1.6
+}
+
+.footer-logo{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    min-width:max-content
+}
+
+.footer-logo-img{
+    width:58px;
+    height:58px;
+    object-fit:contain;
+    border-radius:7px;
+    background:#f5b91e;
+    padding:4px
+}
+
+.footer-logo b{
+    color:#fff;
+    font-size:11px;
+    letter-spacing:.6px
+}
+
+.footer-logo small{
+    display:block;
+    color:var(--gold);
+    font-size:8px;
+    letter-spacing:1px
+}
+
+.footer-links{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:14px
+}
+
+.footer-links a,
+.footer-links button{
+    color:#c0c8ce;
+    background:none;
+    border:0;
+    padding:0;
+    font:inherit;
+    font-size:12px;
+    font-weight:600;
+    text-decoration:none;
+    cursor:pointer;
+    transition:color .2s ease
+}
+
+.footer-links a:hover,
+.footer-links button:hover{
+    color:var(--gold)
 }
 </style>
 </head>
@@ -1050,6 +1339,11 @@ class="logo-img"
 
 </nav>
 
+<a class="header-phone" href="tel:+919654236627" aria-label="Call NYV SOLUTIONS at +91 9654236627">
+<span>CALL US</span>
+<strong>+91 9654236627</strong>
+</a>
+
 <a class="btn header-btn" href="#booking">
 ▣ &nbsp; Book a Ride
 </a>
@@ -1086,8 +1380,13 @@ Reliable. Safe. On-time.
 </p>
 
 <p class="desc">
-Premium car rental and chauffeur services for corporates,
-designed for comfort, professionalism and dependable travel.
+Experience Premium Corporate Travel
+
+Luxury car rentals and professional chauffeur
+services tailored for business executives and
+ corporate clients. Enjoy every journey with
+  exceptional comfort, seamless service, and the
+   reliability your business deserves.
 </p>
 
 <div class="trust">
@@ -1193,6 +1492,7 @@ Starting Location
 id="from"
 list="places"
 placeholder="Enter any pickup location"
+autocomplete="street-address"
 required
 >
 
@@ -1209,6 +1509,7 @@ Destination
 id="to"
 list="places"
 placeholder="Enter any destination"
+autocomplete="street-address"
 required
 >
 
@@ -1251,10 +1552,10 @@ required
 Car Type
 </label>
 
-<select id="type">
+<select id="type" required>
 
-<option value="all">
-All Cars
+<option value="" disabled selected>
+Choose a vehicle
 </option>
 
 <option value="simple">
@@ -1273,6 +1574,22 @@ SUV
 Luxury
 </option>
 
+</select>
+
+</div>
+
+<div class="field">
+
+<label for="payment-method">
+Payment Preference
+</label>
+
+<select id="payment-method" required>
+<option value="" disabled selected>Choose payment</option>
+<option value="UPI">UPI</option>
+<option value="Debit/Credit card">Debit/Credit card</option>
+<option value="Net Banking">Net Banking</option>
+<option value="Wallet">Wallet</option>
 </select>
 
 </div>
@@ -1377,6 +1694,13 @@ Estimated Price
 
 </div>
 
+</div>
+
+
+<div class="booking-confirm-row">
+<button class="btn hidden" type="button" id="confirm-booking">
+Review & Confirm →
+</button>
 </div>
 
 
@@ -1687,10 +2011,19 @@ Talk to Our Team →
 CONTACT US
 </div>
 
+<div class="contact-heading-line">
+
 <h2>
 Let's move your
 <span>business forward.</span>
 </h2>
+
+<a class="contact-heading-phone" href="tel:+919654236627">
+<span>CALL US</span>
+<strong>+91 9654236627</strong>
+</a>
+
+</div>
 
 </div>
 
@@ -1705,7 +2038,7 @@ CALL US
 </small>
 
 <strong>
-+91 9654236627
+<a href="tel:+919654236627">+91 9654236627</a>
 </strong>
 
 <p>
@@ -1722,7 +2055,7 @@ EMAIL
 </small>
 
 <strong>
-nyvsolutions123@gmail.com
+nyvsolutions94@gmail.com
 </strong>
 
 <p>
@@ -1789,9 +2122,23 @@ NYV SOLUTIONS. All rights reserved.
 </span>
 
 
-<span>
-Corporate travel, simplified.
-</span>
+<div class="footer-links">
+
+<a href="#about">About Us</a>
+
+<button type="button" class="policy-trigger" data-policy="privacy">
+Privacy Policy
+</button>
+
+<button type="button" class="policy-trigger" data-policy="refund">
+Refund Policy
+</button>
+
+<button type="button" class="policy-trigger" data-policy="cancellation">
+Cancellation Policy
+</button>
+
+</div>
 
 </footer>
 
@@ -1816,19 +2163,17 @@ Corporate travel, simplified.
 class="eyebrow"
 style="margin-top:18px"
 >
-RIDE REQUEST CREATED
+SECURE PAYMENT
 </div>
 
 
 <h2>
-Your ride is ready to confirm.
+Review your ride and pay securely.
 </h2>
 
 
 <p>
-We've prepared your booking details.
-Our corporate travel team can contact you
-to confirm vehicle and driver availability.
+Confirm the ride details below. Your final amount is calculated by the booking server.
 </p>
 
 
@@ -1842,7 +2187,7 @@ class="btn"
 style="width:100%"
 id="mail"
 >
-Send Booking Request →
+Pay securely with Razorpay →
 </button>
 
 <p class="booking-status" id="booking-status" role="status"></p>
@@ -1852,851 +2197,497 @@ Send Booking Request →
 </div>
 
 
-<!-- ================= JAVASCRIPT ================= -->
+<!-- ================= POLICY MODAL ================= -->
+
+<div class="modal hidden" id="policy-modal">
+
+<div class="modal-box policy-modal-box">
+
+<button class="close" id="policy-close" type="button">×</button>
+
+<div id="policy-content"></div>
+
+</div>
+
+</div>
+
 
 <script>
-
-const cars = [
-
-{
-    id:"simple",
-    cat:"HATCHBACK",
-    make:"Maruti Suzuki",
-    model:"Dzire",
-    rate:11,
-    seats:4,
-    bags:2,
-    img:"maruti-suzuki.png"
-},
-
-{
-    id:"sedan",
-    cat:"SEDAN",
-    make:"Honda",
-    model:"City",
-    rate:14,
-    seats:4,
-    bags:3,
-    img:"Honda-city.png"
-},
-
-{
-    id:"suv",
-    cat:"SUV",
-    make:"Toyota",
-    model:"Fortuner",
-    rate:18,
-    seats:7,
-    bags:3,
-    img:"toyota-fortuner.png"
-},
-
-{
-    id:"luxury",
-    cat:"LUXURY",
-    make:"Range Rover",
-    model:"Range Rover Sport",
-    rate:35,
-    seats:5,
-    bags:3,
-    img:"https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1000&q=90"
-}
-
-];
-
-
-const coords = {
-
-"noida, uttar pradesh":[28.5355,77.391],
-
-"greater noida, uttar pradesh":[28.4744,77.503],
-
-"delhi, india":[28.6139,77.209],
-
-"gurugram, haryana":[28.4595,77.0266],
-
-"ghaziabad, uttar pradesh":[28.6692,77.4538],
-
-"meerut, uttar pradesh":[28.9845,77.7064],
-
-"faridabad, haryana":[28.4089,77.3178],
-
-"igi airport, delhi":[28.5562,77.1],
-
-"noida sector 62":[28.627,77.3649]
-
-};
-
-
-const fleet =
-document.getElementById("fleet");
-
-const type =
-document.getElementById("type");
-
-
-function render(filter="all"){
-
-fleet.innerHTML =
-cars
-
-.filter(
-c => filter==="all" || c.id===filter
-)
-
-.map(c => `
-
-<article class="car">
-
-<div class="car-img">
-
-<span class="tag ${c.id}">
-${c.cat}
-</span>
-
-<img
-src="${c.img}"
-alt="${c.make} ${c.model}"
-onerror="this.onerror=null;this.src='toyota fortuner.png'"
->
-
-</div>
-
-
-<div class="car-body">
-
-<h3>
-${c.make}
-</h3>
-
-<p>
-${c.model}
-</p>
-
-
-<div class="spec">
-
-<span>
-● ${c.seats} Seats
-</span>
-
-<span>
-▣ ${c.bags} Bags
-</span>
-
-<span>
-◌ AC
-</span>
-
-</div>
-
-
-<div class="car-bottom">
-
-<div class="rate">
-
-₹${c.rate}
-
-<small>
-/km
-<br>
-estimated taxes included
-</small>
-
-</div>
-
-
-<button
-class="choose"
-onclick="pick('${c.id}')"
->
-Select
-</button>
-
-</div>
-
-</div>
-
-</article>
-
-`).join("");
-
-}
-
-
-render();
-
-
-type.onchange =
-() => render(type.value);
-
-
-window.pick =
-id => {
-
-type.value = id;
-
-document
-.getElementById("booking")
-.scrollIntoView({
-    behavior:"smooth"
-});
-
-render(id);
-
-};
-
-
-const today =
-new Date();
-
-
-const iso =
-new Date(
-today.getTime()
--
-today.getTimezoneOffset()*60000
-)
-.toISOString()
-.slice(0,10);
-
-
-document.getElementById("date").value =
-iso;
-
-document.getElementById("date").min =
-iso;
-
-document.getElementById("time").value =
-"10:00";
-
-
-function norm(x){
-
-return x.trim().toLowerCase();
-
-}
-
-
-const placesList =
-document.getElementById("places");
-
-let locationSearchTimer;
-
-let locationSearchRequest = 0;
-
-const locationCache = new Map();
-
-
-async function geocode(query){
-
-const key = norm(query);
-
-if(locationCache.has(key))
-    return locationCache.get(key);
-
-const response = await fetch(
-    "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q="
-    + encodeURIComponent(query)
-);
-
-if(!response.ok)
-    throw new Error("Location lookup failed");
-
-const results = await response.json();
-
-if(!results.length)
-    return null;
-
-const point = {
-    lat:Number(results[0].lat),
-    lon:Number(results[0].lon)
-};
-
-locationCache.set(key, point);
-
-return point;
-
-}
-
-
-async function roadDistance(from,to){
-
-const points = await Promise.all([
-    geocode(from),
-    geocode(to)
-]);
-
-if(!points[0] || !points[1])
-    return null;
-
-const route = await fetch(
-    "https://router.project-osrm.org/route/v1/driving/"
-    + `${points[0].lon},${points[0].lat};`
-    + `${points[1].lon},${points[1].lat}`
-    + "?overview=false"
-);
-
-if(!route.ok)
-    throw new Error("Route lookup failed");
-
-const data = await route.json();
-
-if(!data.routes || !data.routes.length)
-    return null;
-
-return Math.max(3,data.routes[0].distance/1000*1.18);
-
-}
-
-
-["from","to"].forEach(id => {
-
-document.getElementById(id).addEventListener("input", event => {
-
-    clearTimeout(locationSearchTimer);
-
-    const query = event.target.value.trim();
-
-    if(query.length < 3)
-        return;
-
-    const requestId = ++locationSearchRequest;
-
-    locationSearchTimer = setTimeout(async () => {
-
-        try{
-
-            const response = await fetch(
-                "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&q="
-                + encodeURIComponent(query)
-            );
-
-            const results = await response.json();
-
-            if(requestId !== locationSearchRequest)
-                return;
-
-            placesList.innerHTML = results.map(place =>
-                `<option value="${place.display_name.replace(/"/g,"&quot;")}"></option>`
-            ).join("");
-
-        }catch(error){
-            placesList.innerHTML = "";
-        }
-
-    },300);
-
-});
-
-});
-
-
-function distance(a,b){
-
-a = coords[norm(a)];
-
-b = coords[norm(b)];
-
-if(!a || !b)
-
-return 45.6;
-
-
-const R = 6371;
-
-const r =
-x => x*Math.PI/180;
-
-
-const d1 =
-r(b[0]-a[0]);
-
-const d2 =
-r(b[1]-a[1]);
-
-
-const x =
-Math.sin(d1/2)**2
-+
-Math.cos(r(a[0]))
-*
-Math.cos(r(b[0]))
-*
-Math.sin(d2/2)**2;
-
-
-return Math.max(
-3,
-R*
-2*
-Math.atan2(
-Math.sqrt(x),
-Math.sqrt(1-x)
-)
-*
-1.18
-);
-
-}
-
-
-function dur(k){
-
-let m =
-Math.max(
-15,
-Math.round(k/35*60)
-);
-
-
-return m>=60
-
-?
-Math.floor(m/60)
-+" hr "
-+
-m%60
-+" min"
-
-:
-
-m
-+" min";
-
-}
-
-
-function currentCar(){
-
-return cars.find(
-c => c.id===type.value
-)
-||
-cars[1];
-
-}
-
-
-function price(k,c){
-
-return Math.round(
-
-Math.max(
-250,
-k*c.rate
-)
-
-+
-
-100
-
-+
-
-Math.round(
-(
-Math.max(
-250,
-k*c.rate
-)
-+
-100
-)
-*
-.05
-)
-
-);
-
-}
-
-
-document
-.getElementById("form")
-.onsubmit = async e => {
-
-e.preventDefault();
-
-const searchButton = e.submitter;
-
-searchButton.disabled = true;
-searchButton.textContent = "Calculating...";
-
-
-let f =
-document.getElementById("from").value;
-
-let t =
-document.getElementById("to").value;
-
-
-if(norm(f)===norm(t)){
-
-alert(
-"Starting location and destination should be different."
-);
-
-return;
-
-}
-
-
-let k =
-null;
-
-try{
-    k = await roadDistance(f,t);
-}catch(error){
-    k = null;
-}
-
-if(k===null)
-    k = distance(f,t);
-
-let c =
-currentCar();
-
-let p =
-price(k,c);
-
-
-document.getElementById("sfrom")
-.textContent = f;
-
-
-document.getElementById("sto")
-.textContent = t;
-
-
-document.getElementById("km")
-.textContent =
-k.toFixed(1)
-+
-" km";
-
-
-document.getElementById("duration")
-.textContent =
-dur(k);
-
-
-document.getElementById("fare")
-.textContent =
-"₹"
-+
-p.toLocaleString("en-IN");
-
-
-document
-.getElementById("summary")
-.classList
-.remove("hidden");
-
-searchButton.disabled = false;
-searchButton.textContent = "Search Ride  ⌕";
-
-};
-
-
-document
-.getElementById("fare")
-.onclick = () => {
-
-
-let f =
-document.getElementById("from").value;
-
-let t =
-document.getElementById("to").value;
-
-
-if(!f || !t)
-
-return;
-
-
-let k =
-distance(f,t);
-
-let c =
-currentCar();
-
-let p =
-price(k,c);
-
-let date =
-document.getElementById("date").value;
-
-let time =
-document.getElementById("time").value;
-
-let name =
-document.getElementById("name").value.trim();
-
-let phone =
-document.getElementById("phone").value.trim();
-
-
-document.getElementById("details")
-.innerHTML = `
-
-<div class="assigned-car">
-
-<img
-src="${c.img}"
-alt="${c.make} ${c.model}"
-onerror="this.onerror=null;this.src='toyota fortuner.png'"
->
-
-<div>
-
-<strong>
-${c.make} ${c.model}
-</strong>
-
-<small>
-Assigned ${c.cat} car · AC · ${c.seats} seats · ${c.bags} bags
-</small>
-
-</div>
-
-</div>
-
-<div class="row">
-
-<span>
-Customer Name
-</span>
-
-<b>
-${name}
-</b>
-
-</div>
-
-
-<div class="row">
-
-<span>
-Phone
-</span>
-
-<b>
-${phone}
-</b>
-
-</div>
-
-
-<div class="row">
-
-<span>
-Route
-</span>
-
-<b>
-${f} → ${t}
-</b>
-
-</div>
-
-
-<div class="row">
-
-<span>
-Date & Time
-</span>
-
-<b>
-${date} at ${time}
-</b>
-
-</div>
-
-
-<div class="row">
-
-<span>
-Vehicle
-</span>
-
-<b>
-${c.make} ${c.model} (${c.cat})
-</b>
-
-</div>
-
-
-<div class="row">
-
-<span>
-Vehicle Details
-</span>
-
-<b>
-${c.seats} seats · ${c.bags} bags · AC
-</b>
-
-</div>
-
-
-<div class="row">
-
-<span>
-Distance
-</span>
-
-<b>
-${k.toFixed(1)} km
-</b>
-
-</div>
-
-
-<div class="row">
-
-<span>
-Estimated Fare
-</span>
-
-<b>
-₹${p.toLocaleString("en-IN")}
-</b>
-
-</div>
-
-`;
-
-
-const mailButton = document.getElementById("mail");
+document.getElementById('year').innerText = new Date().getFullYear()
+
+const bookingForm = document.getElementById("form");
+const pickupInput = document.getElementById("from");
+const destinationInput = document.getElementById("to");
+const dateInput = document.getElementById("date");
+const timeInput = document.getElementById("time");
+const vehicleInput = document.getElementById("type");
+const paymentInput = document.getElementById("payment-method");
+const suggestionsList = document.getElementById("places");
+const bookingSummary = document.getElementById("summary");
+const confirmBookingButton = document.getElementById("confirm-booking");
+const bookingModal = document.getElementById("modal");
+const bookingDetails = document.getElementById("details");
 const bookingStatus = document.getElementById("booking-status");
+const estimateNote = document.querySelector(".estimate-note");
+const searchButton = bookingForm.querySelector('button[type="submit"]');
+const emailButton = document.getElementById("mail");
+let lastQuote = null;
+let lastFareRupees = null;
+const vehicleRates = {
+    simple: {label: "Hatchback", rate: 12, minimum: 500},
+    sedan: {label: "Sedan", rate: 15, minimum: 650},
+    suv: {label: "SUV", rate: 20, minimum: 900},
+    luxury: {label: "Luxury", rate: 32, minimum: 1500}
+};
+let lastDistanceKm = null;
+let lastRouteSource = "";
+let suggestionTimer;
+let suggestionRequest = null;
+let suggestionSequence = 0;
 
-mailButton.onclick = async () => {
+function localDateString(date){
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+}
 
-    mailButton.disabled = true;
-    mailButton.textContent = "Sending...";
-    bookingStatus.textContent = "";
+const today = new Date();
+dateInput.min = localDateString(today);
+dateInput.value = localDateString(today);
+timeInput.value = "09:00";
 
-    try{
+function updateMinimumTime(){
+    const now = new Date();
+    dateInput.min = localDateString(now);
+    if(dateInput.value < dateInput.min)
+        dateInput.value = dateInput.min;
 
-        const response = await fetch(
-            "https://formsubmit.co/ajax/nyvsolutions123@gmail.com",
-            {
-                method:"POST",
-                headers:{
-                    "Content-Type":"application/json",
-                    "Accept":"application/json"
-                },
-                body:JSON.stringify({
-                    _subject:"NYV SOLUTIONS - New Ride Booking",
-                    _template:"table",
-                    _captcha:false,
-                    name:name,
-                    phone:phone,
-                    pickup_address:f,
-                    destination_address:t,
-                    date:date,
-                    time:time,
-                    vehicle:`${c.make} ${c.model}`,
-                    vehicle_category:c.cat,
-                    vehicle_details:`${c.seats} seats, ${c.bags} bags, AC`,
-                    distance:`${k.toFixed(1)} km`,
-                    total_price:`₹${p.toLocaleString("en-IN")}`
-                })
-            }
-        );
-
-        if(!response.ok)
-            throw new Error("Booking request failed");
-
-        bookingStatus.textContent = "Booking details sent successfully.";
-        mailButton.textContent = "Request Sent ✓";
-
-    }catch(error){
-
-        bookingStatus.textContent = "Could not send the request. Please try again.";
-        mailButton.disabled = false;
-        mailButton.textContent = "Send Booking Request →";
-
+    if(dateInput.value !== dateInput.min){
+        timeInput.min = "";
+        return;
     }
 
-};
+    const earliestPickup = new Date(now.getTime() + 5 * 60 * 1000);
+    earliestPickup.setSeconds(0, 0);
+    earliestPickup.setMinutes(Math.ceil(earliestPickup.getMinutes() / 5) * 5);
+    if(localDateString(earliestPickup) !== dateInput.value){
+        dateInput.value = localDateString(earliestPickup);
+        timeInput.min = "";
+        return;
+    }
 
-
-document
-.getElementById("modal")
-.classList
-.remove("hidden");
-
-};
-
-
-document
-.getElementById("close")
-.onclick = () => {
-
-document
-.getElementById("modal")
-.classList
-.add("hidden");
-
-};
-
-
-document
-.getElementById("modal")
-.onclick = e => {
-
-if(e.target.id==="modal")
-
-e.currentTarget
-.classList
-.add("hidden");
-
-};
-
-
-document.getElementById("year")
-.textContent =
-new Date().getFullYear();
-
-
-document
-.getElementById("menu")
-.onclick = () => {
-
-let n =
-document.querySelector(".nav");
-
-
-n.style.display =
-n.style.display==="flex"
-?
-""
-:
-"flex";
-
-
-if(n.style.display==="flex"){
-
-n.style.position="absolute";
-
-n.style.top="68px";
-
-n.style.left="0";
-
-n.style.right="0";
-
-n.style.background="#080c10";
-
-n.style.flexDirection="column";
-
-n.style.padding="18px";
-
+    timeInput.min = `${String(earliestPickup.getHours()).padStart(2, "0")}:${String(earliestPickup.getMinutes()).padStart(2, "0")}`;
+    if(timeInput.value < timeInput.min)
+        timeInput.value = timeInput.min;
 }
 
+updateMinimumTime();
+dateInput.addEventListener("change", updateMinimumTime);
+
+function normalizedLocation(value){
+    return value.trim().toLocaleLowerCase().replace(/\s+/g, " ");
+}
+
+function fetchWithTimeout(url, options = {}, timeoutMs = 10000){
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+    const callerSignal = options.signal;
+    const abortFromCaller = () => controller.abort();
+    if(callerSignal){
+        if(callerSignal.aborted)
+            controller.abort();
+        else
+            callerSignal.addEventListener("abort", abortFromCaller, {once: true});
+    }
+    return fetch(url, {...options, signal: controller.signal}).finally(() => {
+        clearTimeout(timeoutId);
+        callerSignal?.removeEventListener("abort", abortFromCaller);
+    });
+}
+
+async function apiRequest(url, body, timeoutMs = 20000){
+    const response = await fetchWithTimeout(url, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        },
+        body: JSON.stringify(body)
+    }, timeoutMs);
+    const result = await response.json().catch(() => ({}));
+    if(!response.ok)
+        throw new Error(result.error || "The booking service could not complete this request.");
+    return result;
+}
+
+function formatPlace(feature){
+    const properties = feature.properties || {};
+    const parts = [
+        properties.name,
+        properties.street,
+        properties.district,
+        properties.city,
+        properties.state,
+        properties.postcode,
+        properties.country
+    ].filter(Boolean);
+    return [...new Map(parts.map(part => [part.toLocaleLowerCase(), part])).values()].join(", ");
+}
+
+async function lookupPlaces(query, signal){
+    const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=7&lang=en`;
+    const response = await fetchWithTimeout(url, {signal, headers: {Accept: "application/json"}}, 9000);
+    if(!response.ok)
+        throw new Error("Location suggestions are temporarily unavailable.");
+    const data = await response.json();
+    return (data.features || []).map(feature => {
+        const label = formatPlace(feature);
+        const coordinates = feature.geometry && feature.geometry.coordinates;
+        if(!label || !coordinates || coordinates.length < 2)
+            return null;
+        return {label};
+    }).filter(Boolean);
+}
+
+function showLocationSuggestions(input){
+    clearTimeout(suggestionTimer);
+    if(suggestionRequest)
+        suggestionRequest.abort();
+    const query = input.value.trim();
+    const requestId = ++suggestionSequence;
+    if(query.length < 3){
+        if(document.activeElement === input)
+            suggestionsList.replaceChildren();
+        return;
+    }
+    suggestionTimer = setTimeout(async () => {
+        suggestionRequest = new AbortController();
+        try{
+            const places = await lookupPlaces(query, suggestionRequest.signal);
+            if(requestId !== suggestionSequence || document.activeElement !== input)
+                return;
+            suggestionsList.replaceChildren(...places.map(place => {
+                const option = document.createElement("option");
+                option.value = place.label;
+                return option;
+            }));
+        }catch(error){
+            if(error.name !== "AbortError")
+                suggestionsList.replaceChildren();
+        }
+    }, 300);
+}
+
+[pickupInput, destinationInput].forEach(input => {
+    input.addEventListener("input", () => {
+        showLocationSuggestions(input);
+        lastDistanceKm = null;
+        lastQuote = null;
+        lastFareRupees = null;
+        bookingSummary.classList.add("hidden");
+        confirmBookingButton.classList.add("hidden");
+    });
+});
+
+function calculateFare(distanceKm){
+    const vehicle = vehicleRates[vehicleInput.value];
+    if(!vehicle)
+        throw new Error("Choose a vehicle type to calculate the estimate.");
+    return Math.ceil(Math.max(distanceKm * vehicle.rate, vehicle.minimum) / 10) * 10;
+}
+
+function formatDuration(seconds){
+    const minutes = Math.max(1, Math.round(seconds / 60));
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = minutes % 60;
+    return hours ? `${hours} hr ${remainingMinutes} min` : `${remainingMinutes} min`;
+}
+
+function renderEstimate(route){
+    const vehicle = vehicleRates[vehicleInput.value];
+    const fare = Number.isFinite(route.fareRupees)
+        ? route.fareRupees
+        : calculateFare(route.km);
+    lastQuote = route;
+    lastFareRupees = fare;
+    lastDistanceKm = route.km;
+    lastRouteSource = route.source;
+    document.getElementById("sfrom").textContent = pickupInput.value.trim();
+    document.getElementById("sto").textContent = destinationInput.value.trim();
+    document.getElementById("km").textContent = `${route.km.toFixed(1)} km`;
+    document.getElementById("duration").textContent = formatDuration(route.seconds);
+    document.getElementById("fare").textContent = `₹${fare.toLocaleString("en-IN")}`;
+    estimateNote.textContent = `${vehicle.label}: ₹${vehicle.rate}/km, minimum ₹${vehicle.minimum.toLocaleString("en-IN")}. ${route.source === "road route" ? "Route distance" : "Approximate distance"}; final fare may vary due to tolls, parking and waiting time.`;
+    bookingSummary.classList.remove("hidden");
+    confirmBookingButton.classList.remove("hidden");
+}
+
+bookingForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    clearTimeout(suggestionTimer);
+    if(suggestionRequest)
+        suggestionRequest.abort();
+    updateMinimumTime();
+    if(!bookingForm.reportValidity())
+        return;
+    if(normalizedLocation(pickupInput.value) === normalizedLocation(destinationInput.value)){
+        destinationInput.setCustomValidity("Pickup and destination must be different.");
+        destinationInput.reportValidity();
+        destinationInput.setCustomValidity("");
+        return;
+    }
+    searchButton.disabled = true;
+    searchButton.textContent = "Calculating...";
+    estimateNote.textContent = "Finding locations and calculating the route...";
+    try{
+        const quote = await apiRequest("/api/estimate", {
+            pickup: pickupInput.value.trim(),
+            destination: destinationInput.value.trim(),
+            vehicleType: vehicleInput.value
+        });
+        renderEstimate({
+            km: quote.distanceKm,
+            seconds: quote.durationSeconds,
+            source: quote.routeSource,
+            fareRupees: quote.fareRupees
+        });
+    }catch(error){
+        estimateNote.textContent = error.message || "Could not calculate this trip. Please check the locations and try again.";
+    }finally{
+        searchButton.disabled = false;
+        searchButton.textContent = "Search Ride  ⌕";
+    }
+});
+
+function addDetail(label, value){
+    const row = document.createElement("p");
+    row.className = "booking-detail-row";
+    const title = document.createElement("strong");
+    title.textContent = `${label}: `;
+    row.append(title, document.createTextNode(value));
+    bookingDetails.append(row);
+}
+
+function populateBookingDetails(){
+    const vehicle = vehicleRates[vehicleInput.value];
+    if(lastDistanceKm === null || !vehicle)
+        return;
+    const fare = lastFareRupees ?? calculateFare(lastDistanceKm);
+    bookingDetails.replaceChildren();
+    addDetail("Name", document.getElementById("name").value.trim());
+    addDetail("Phone", document.getElementById("phone").value.trim());
+    addDetail("Pickup", pickupInput.value.trim());
+    addDetail("Destination", destinationInput.value.trim());
+    addDetail("Pickup date", dateInput.value);
+    addDetail("Pickup time", timeInput.value);
+    addDetail("Vehicle", vehicle.label);
+    addDetail("Payment preference", paymentInput.value);
+    addDetail("Distance", `${lastDistanceKm.toFixed(1)} km (${lastRouteSource})`);
+    addDetail("Estimated total", `₹${fare.toLocaleString("en-IN")}`);
+}
+
+function loadRazorpayCheckout(){
+    if(window.Razorpay)
+        return Promise.resolve();
+    return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "https://checkout.razorpay.com/v1/checkout.js";
+        script.async = true;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error("Could not load Razorpay Checkout. Check your internet connection and try again."));
+        document.head.append(script);
+    });
+}
+
+confirmBookingButton.addEventListener("click", () => {
+    if(lastDistanceKm === null || !bookingForm.reportValidity())
+        return;
+    populateBookingDetails();
+    bookingStatus.textContent = "";
+    bookingModal.classList.remove("hidden");
+    document.body.classList.add("booking-open");
+});
+
+document.getElementById("close").addEventListener("click", () => {
+    bookingModal.classList.add("hidden");
+    document.body.classList.remove("booking-open");
+});
+
+bookingModal.addEventListener("click", event => {
+    if(event.target === bookingModal){
+        bookingModal.classList.add("hidden");
+        document.body.classList.remove("booking-open");
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if(event.key === "Escape" && !bookingModal.classList.contains("hidden")){
+        bookingModal.classList.add("hidden");
+        document.body.classList.remove("booking-open");
+    }
+});
+
+emailButton.addEventListener("click", async () => {
+    if(location.protocol === "file:"){
+        bookingStatus.textContent = "Payments need the secure booking server. Open the app at http://localhost:3000 instead of opening the HTML file directly.";
+        return;
+    }
+    if(lastDistanceKm === null || !vehicleRates[vehicleInput.value])
+        return;
+
+    emailButton.disabled = true;
+    emailButton.textContent = "Preparing secure payment...";
+    bookingStatus.textContent = "";
+    try{
+        const order = await apiRequest("/api/create-order", {
+            name: document.getElementById("name").value.trim(),
+            phone: document.getElementById("phone").value.trim(),
+            pickup: pickupInput.value.trim(),
+            destination: destinationInput.value.trim(),
+            pickupDate: dateInput.value,
+            pickupTime: timeInput.value,
+            vehicleType: vehicleInput.value,
+            paymentPreference: paymentInput.value
+        }, 30000);
+        renderEstimate({
+            km: order.quote.distanceKm,
+            seconds: order.quote.durationSeconds,
+            source: order.quote.routeSource,
+            fareRupees: order.quote.fareRupees
+        });
+        populateBookingDetails();
+        await loadRazorpayCheckout();
+
+        const checkout = new window.Razorpay({
+            key: order.keyId,
+            amount: order.amount,
+            currency: order.currency,
+            name: "NYV SOLUTIONS",
+            description: `${order.quote.vehicleLabel} ride booking`,
+            image: `${location.origin}/Logo.png`,
+            order_id: order.orderId,
+            prefill: {
+                name: document.getElementById("name").value.trim(),
+                contact: document.getElementById("phone").value.trim()
+            },
+            notes: {payment_preference: paymentInput.value},
+            theme: {color: "#e5b73f"},
+            handler: async paymentResponse => {
+                emailButton.disabled = true;
+                emailButton.textContent = "Verifying payment...";
+                bookingStatus.textContent = "Payment received. Verifying securely...";
+                try{
+                    const result = await apiRequest("/api/verify-payment", paymentResponse);
+                    bookingModal.querySelector(".eyebrow").textContent = "PAYMENT VERIFIED";
+                    bookingModal.querySelector("h2").textContent = "Your ride is booked successfully.";
+                    emailButton.textContent = "Payment Successful";
+                    bookingStatus.textContent = result.emailSent
+                        ? "Payment confirmed. Your booking details have been emailed to NYV SOLUTIONS."
+                        : "Payment confirmed, but the booking email is not configured on the server yet. Contact +91 9654236627.";
+                }catch(error){
+                    bookingStatus.textContent = `Payment may have succeeded, but verification could not finish: ${error.message} Please contact +91 9654236627 before trying to pay again.`;
+                    emailButton.textContent = "Verification Needed";
+                }
+            },
+            modal: {
+                ondismiss: () => {
+                    emailButton.disabled = false;
+                    emailButton.textContent = "Pay securely with Razorpay →";
+                    bookingStatus.textContent = "Payment cancelled. Your ride is not booked yet.";
+                }
+            }
+        });
+
+        checkout.on("payment.failed", event => {
+            emailButton.disabled = false;
+            emailButton.textContent = "Retry Payment →";
+            bookingStatus.textContent = event.error?.description || "Payment failed. Please try another payment method.";
+        });
+        checkout.open();
+    }catch(error){
+        bookingStatus.textContent = error.message || "Could not start payment. Please try again.";
+        emailButton.disabled = false;
+        emailButton.textContent = "Retry Payment →";
+    }
+});
+
+const policyBtns = document.querySelectorAll('.policy-trigger')
+const policyModal = document.getElementById('policy-modal')
+const policyClose = document.getElementById('policy-close')
+const policyContent = document.getElementById("policy-content");
+
+const policies = {
+    privacy: `
+        <div class="eyebrow">PRIVACY POLICY</div>
+        <h2>Your Privacy Matters</h2>
+        <p>NYV SOLUTIONS respects your privacy and is committed to protecting personal information shared while using our website or booking services.</p>
+        <h3>Information We Collect</h3>
+        <p>We may collect your name, phone number, email address, pickup and destination details, travel date, and booking preferences when you submit a request.</p>
+        <h3>How We Use Information</h3>
+        <ul>
+            <li>To confirm bookings and provide transportation services.</li>
+            <li>To contact you about availability, changes, or support.</li>
+            <li>To improve website functionality and customer experience.</li>
+        </ul>
+        <h3>Data Protection</h3>
+        <p>We do not sell or rent personal information. Data is shared only with relevant service partners when required to fulfil a confirmed booking.</p>
+        <h3>Contact</h3>
+        <p>For privacy questions, contact <a href="mailto:nyvsolutions94@gmail.com">nyvsolutions94@gmail.com</a> or call <a href="tel:+919654236627">+91 9654236627</a>.</p>
+    `,
+    refund: `
+        <div class="eyebrow">REFUND POLICY</div>
+        <h2>Refund Information</h2>
+        <p>Refund eligibility depends on when a cancellation is made and the terms confirmed for the specific booking.</p>
+        <h3>Eligible Refunds</h3>
+        <ul>
+            <li>Approved cancellations made within the applicable cancellation period.</li>
+            <li>Duplicate or accidental payments, after verification.</li>
+            <li>Bookings cancelled by NYV SOLUTIONS due to service unavailability.</li>
+        </ul>
+        <h3>Processing</h3>
+        <p>Approved refunds are normally processed to the original payment method within 7–10 working days. Bank processing times may vary.</p>
+        <h3>Non-Refundable Charges</h3>
+        <p>Late cancellations, completed trips, tolls, parking fees, permits, waiting charges, or special third-party costs may not be refundable.</p>
+        <h3>Refund Requests</h3>
+        <p>Contact <a href="mailto:nyvsolutions94@gmail.com">nyvsolutions94@gmail.com</a> or <a href="tel:+919654236627">+91 9654236627</a> with your booking details.</p>
+    `,
+    cancellation: `
+        <div class="eyebrow">CANCELLATION POLICY</div>
+        <h2>Cancellation Terms</h2>
+        <p>Please inform us as early as possible if you need to cancel or reschedule a booking.</p>
+        <h3>Standard Cancellations</h3>
+        <ul>
+            <li>Cancellations made at least 12 hours before pickup are eligible for a full or partial refund based on the fare type.</li>
+            <li>Cancellations made within 12 hours of pickup may attract a cancellation or vehicle allocation charge.</li>
+            <li>No-show or after-chauffeur-arrival cancellations may be charged the full applicable fare.</li>
+        </ul>
+        <h3>Rescheduling</h3>
+        <p>Subject to vehicle availability, bookings can be rescheduled before pickup. Revised fare differences may apply.</p>
+        <h3>How to Cancel</h3>
+        <p>Call <a href="tel:+919654236627">+91 9654236627</a> or email <a href="mailto:nyvsolutions94@gmail.com">nyvsolutions94@gmail.com</a> with the booking name and trip date.</p>
+    `
 };
 
+document.querySelectorAll(".policy-trigger").forEach(button => {
+    button.onclick = () => {
+        policyContent.innerHTML = policies[button.dataset.policy];
+        policyModal.classList.remove("hidden");
+        document.body.classList.add("policy-open");
+    };
+});
+
+document.getElementById("policy-close").onclick = () => {
+    policyModal.classList.add("hidden");
+    document.body.classList.remove("policy-open");
+};
+
+policyModal.onclick = event => {
+    if(event.target === policyModal){
+        policyModal.classList.add("hidden");
+        document.body.classList.remove("policy-open");
+    }
+};
 </script>
 
 </body>

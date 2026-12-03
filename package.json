@@ -1,0 +1,17 @@
+{
+  "name": "nyv-solutions-bookings",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "nodemailer": "^10.6.3",
+    "razorpay": "^2.9.6"
+  }
+}
