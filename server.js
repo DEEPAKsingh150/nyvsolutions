@@ -337,7 +337,8 @@ const publicAssets = new Set([
     "Logo.png",
     "Honda-city.png",
     "maruti-suzuki.png",
-    "toyota-fortuner.png"
+    "toyota-fortuner.png",
+    "terms.html"
 ]);
 
 app.get("/:asset", (request, response, next) => {
