@@ -2213,6 +2213,9 @@ Pay securely with Razorpay →
 
 
 <script>
+if(location.protocol === "file:")
+    location.replace("http://localhost:3000");
+
 document.getElementById('year').innerText = new Date().getFullYear()
 
 const bookingForm = document.getElementById("form");
@@ -2233,6 +2236,7 @@ const searchButton = bookingForm.querySelector('button[type="submit"]');
 const emailButton = document.getElementById("mail");
 let lastQuote = null;
 let lastFareRupees = null;
+const locationCache = new Map();
 const vehicleRates = {
     simple: {label: "Hatchback", rate: 12, minimum: 500},
     sedan: {label: "Sedan", rate: 15, minimum: 650},
@@ -2307,15 +2311,27 @@ function fetchWithTimeout(url, options = {}, timeoutMs = 10000){
 }
 
 async function apiRequest(url, body, timeoutMs = 20000){
-    const response = await fetchWithTimeout(url, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-        },
-        body: JSON.stringify(body)
-    }, timeoutMs);
+    let response;
+    try{
+        response = await fetchWithTimeout(url, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify(body)
+        }, timeoutMs);
+    }catch(error){
+        error.code = "API_UNAVAILABLE";
+        throw error;
+    }
+    const contentType = response.headers.get("content-type") || "";
     const result = await response.json().catch(() => ({}));
+    if(response.status === 404 || !/json/i.test(contentType)){
+        const error = new Error("This preview does not have the booking API deployed.");
+        error.code = "API_UNAVAILABLE";
+        throw error;
+    }
     if(!response.ok)
         throw new Error(result.error || "The booking service could not complete this request.");
     return result;
@@ -2346,8 +2362,51 @@ async function lookupPlaces(query, signal){
         const coordinates = feature.geometry && feature.geometry.coordinates;
         if(!label || !coordinates || coordinates.length < 2)
             return null;
-        return {label};
+        const place = {label, longitude: coordinates[0], latitude: coordinates[1]};
+        locationCache.set(normalizedLocation(label), place);
+        return place;
     }).filter(Boolean);
+}
+
+async function resolveLocation(input){
+    const query = input.value.trim();
+    const cached = locationCache.get(normalizedLocation(query));
+    if(cached)
+        return cached;
+    const places = await lookupPlaces(query);
+    const match = places.find(place => normalizedLocation(place.label) === normalizedLocation(query))
+        || (places.length === 1 ? places[0] : null);
+    if(!match)
+        throw new Error(`Choose a suggested location for ${input.id === "from" ? "pickup" : "destination"}.`);
+    return match;
+}
+
+function straightLineKm(origin, destination){
+    const radians = degrees => degrees * Math.PI / 180;
+    const latitudeDelta = radians(destination.latitude - origin.latitude);
+    const longitudeDelta = radians(destination.longitude - origin.longitude);
+    const a = Math.sin(latitudeDelta / 2) ** 2
+        + Math.cos(radians(origin.latitude)) * Math.cos(radians(destination.latitude))
+        * Math.sin(longitudeDelta / 2) ** 2;
+    return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+async function getClientRoute(origin, destination){
+    const coordinates = `${origin.longitude},${origin.latitude};${destination.longitude},${destination.latitude}`;
+    const url = `https://router.project-osrm.org/route/v1/driving/${coordinates}?overview=false`;
+    try{
+        const response = await fetchWithTimeout(url, {headers: {Accept: "application/json"}}, 9000);
+        if(!response.ok)
+            throw new Error("Driving route unavailable");
+        const result = await response.json();
+        const route = result.routes && result.routes[0];
+        if(!route || !Number.isFinite(route.distance) || !Number.isFinite(route.duration))
+            throw new Error("Driving route unavailable");
+        return {km: route.distance / 1000, seconds: route.duration, source: "road route", previewOnly: true};
+    }catch{
+        const km = straightLineKm(origin, destination) * 1.3;
+        return {km, seconds: km / 40 * 3600, source: "approximate route", previewOnly: true};
+    }
 }
 
 function showLocationSuggestions(input){
@@ -2418,7 +2477,8 @@ function renderEstimate(route){
     document.getElementById("km").textContent = `${route.km.toFixed(1)} km`;
     document.getElementById("duration").textContent = formatDuration(route.seconds);
     document.getElementById("fare").textContent = `₹${fare.toLocaleString("en-IN")}`;
-    estimateNote.textContent = `${vehicle.label}: ₹${vehicle.rate}/km, minimum ₹${vehicle.minimum.toLocaleString("en-IN")}. ${route.source === "road route" ? "Route distance" : "Approximate distance"}; final fare may vary due to tolls, parking and waiting time.`;
+    const previewNote = route.previewOnly ? " Live preview estimate only; final price is confirmed by NYV SOLUTIONS." : "";
+    estimateNote.textContent = `${vehicle.label}: ₹${vehicle.rate}/km, minimum ₹${vehicle.minimum.toLocaleString("en-IN")}. ${route.source === "road route" ? "Route distance" : "Approximate distance"}; final fare may vary due to tolls, parking and waiting time.${previewNote}`;
     bookingSummary.classList.remove("hidden");
     confirmBookingButton.classList.remove("hidden");
 }
@@ -2426,8 +2486,6 @@ function renderEstimate(route){
 bookingForm.addEventListener("submit", async event => {
     event.preventDefault();
     clearTimeout(suggestionTimer);
-    if(suggestionRequest)
-        suggestionRequest.abort();
     updateMinimumTime();
     if(!bookingForm.reportValidity())
         return;
@@ -2453,6 +2511,20 @@ bookingForm.addEventListener("submit", async event => {
             fareRupees: quote.fareRupees
         });
     }catch(error){
+        if(error.code === "API_UNAVAILABLE"){
+            try{
+                const [origin, destination] = await Promise.all([
+                    resolveLocation(pickupInput),
+                    resolveLocation(destinationInput)
+                ]);
+                const route = await getClientRoute(origin, destination);
+                route.fareRupees = calculateFare(route.km);
+                renderEstimate(route);
+                return;
+            }catch(previewError){
+                error = previewError;
+            }
+        }
         estimateNote.textContent = error.message || "Could not calculate this trip. Please check the locations and try again.";
     }finally{
         searchButton.disabled = false;
@@ -2498,6 +2570,73 @@ function loadRazorpayCheckout(){
         script.onerror = () => reject(new Error("Could not load Razorpay Checkout. Check your internet connection and try again."));
         document.head.append(script);
     });
+}
+
+function getBookingRequestDetails(){
+    const vehicle = vehicleRates[vehicleInput.value];
+    const fare = lastFareRupees ?? calculateFare(lastDistanceKm);
+    return [
+        `Customer name: ${document.getElementById("name").value.trim()}`,
+        `Phone: ${document.getElementById("phone").value.trim()}`,
+        `Pickup: ${pickupInput.value.trim()}`,
+        `Destination: ${destinationInput.value.trim()}`,
+        `Pickup date: ${dateInput.value}`,
+        `Pickup time: ${timeInput.value}`,
+        `Vehicle type: ${vehicle.label}`,
+        `Payment preference: ${paymentInput.value}`,
+        `Distance: ${lastDistanceKm.toFixed(1)} km (${lastRouteSource})`,
+        `Estimated total: INR ${fare.toLocaleString("en-IN")}`
+    ].join("\n");
+}
+
+async function sendPreviewBookingRequest(){
+    const response = await fetchWithTimeout("https://formsubmit.co/ajax/nyvsolutions94@gmail.com", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        },
+        body: JSON.stringify({
+            _subject: `New ride request: ${pickupInput.value.trim()} to ${destinationInput.value.trim()}`,
+            _template: "table",
+            name: document.getElementById("name").value.trim(),
+            phone: document.getElementById("phone").value.trim(),
+            pickup: pickupInput.value.trim(),
+            destination: destinationInput.value.trim(),
+            pickup_date: dateInput.value,
+            pickup_time: timeInput.value,
+            vehicle: vehicleRates[vehicleInput.value].label,
+            payment_preference: paymentInput.value,
+            distance: `${lastDistanceKm.toFixed(1)} km (${lastRouteSource})`,
+            estimated_total: `INR ${(lastFareRupees ?? calculateFare(lastDistanceKm)).toLocaleString("en-IN")}`,
+            route_details: getBookingRequestDetails()
+        })
+    }, 15000);
+    const result = await response.json().catch(() => ({}));
+    if(!response.ok || result.success === false || result.success === "false")
+        throw new Error(result.message || "Email service could not accept this booking request.");
+}
+
+function showPreviewRequestSent(){
+    bookingModal.querySelector(".eyebrow").textContent = "REQUEST SENT";
+    bookingModal.querySelector("h2").textContent = "Your ride request was sent.";
+    bookingStatus.textContent = "No payment was collected. Our team will contact you to confirm the booking and payment.";
+    emailButton.disabled = true;
+    emailButton.textContent = "Request Sent";
+}
+
+function showPreviewEmailFallback(error){
+    const subject = `New ride request: ${pickupInput.value.trim()} to ${destinationInput.value.trim()}`;
+    const emailLink = document.createElement("a");
+    emailLink.href = `mailto:nyvsolutions94@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(getBookingRequestDetails())}`;
+    emailLink.textContent = "Open the prefilled booking email";
+    bookingStatus.replaceChildren(
+        document.createTextNode(`${error.message || "Booking email could not be sent automatically."} `),
+        emailLink,
+        document.createTextNode(" and press Send to complete your request.")
+    );
+    emailButton.disabled = false;
+    emailButton.textContent = "Retry Booking Request →";
 }
 
 confirmBookingButton.addEventListener("click", () => {
@@ -2606,6 +2745,15 @@ emailButton.addEventListener("click", async () => {
         });
         checkout.open();
     }catch(error){
+        if(error.code === "API_UNAVAILABLE"){
+            try{
+                await sendPreviewBookingRequest();
+                showPreviewRequestSent();
+            }catch(emailError){
+                showPreviewEmailFallback(emailError);
+            }
+            return;
+        }
         bookingStatus.textContent = error.message || "Could not start payment. Please try again.";
         emailButton.disabled = false;
         emailButton.textContent = "Retry Payment →";
